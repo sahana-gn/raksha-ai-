@@ -38,6 +38,14 @@ The results show where available evidence supports tactics such as impersonating
 
 Get five guided steps to stop engaging, protect money and personal data, contact someone you trust, verify the claim independently, and preserve evidence or report the incident. Rescue Mode needs no Gemini call and works offline after the app has loaded. Calls and external links still require connectivity.
 
+### Emergency Action Center
+
+At the top of Rescue Mode, find financial protection steps, a link to Family Shield, and direct access to India’s 1930 financial cyber fraud helpline, national reporting portal and 112 emergency assistance.
+
+### Scam Safety Challenge
+
+Practise with three fictional digital arrest scenarios. Choose a safety decision, get immediate feedback, and review your score. The challenge runs in the browser without Gemini and can be restarted.
+
 ### 🤝 Family Shield
 
 Review and edit a prepared SOS message. Copy it, use your device’s share menu where supported, or open WhatsApp. An optional telephone link lets you call a trusted person. You choose when and how to share.
@@ -146,7 +154,7 @@ Rules are heuristic: a lone police keyword does not imply fraud; common negated 
 
 ## Validation
 
-**Verified locally on 5 December 2026:** 31 passing tests across 4 test files. Lint and the TypeScript production build passed. Separate live Gemini tests succeeded with a fictional text conversation and a fictional PNG.
+**Verified locally on 5 December 2026:** 33 passing tests across 5 test files. Lint and the TypeScript production build passed. The test suite covers challenge feedback and scoring and verifies Emergency Action Center links without an analysis. Separate live Gemini tests succeeded with a fictional text conversation and a fictional PNG.
 
 ```sh
 npm test

@@ -48,7 +48,7 @@ export function EscalationTracker({ session, update, reset }: {
   }
  }
 
- return <section className="panel">
+ return <section id="scam-escalation" className="panel result-anchor" tabIndex={-1}>
   <h2>Scam Escalation Tracker</h2>
   <p>Add what they said next. Raksha reassesses the conversation you’ve shared in this session.</p>
   <div aria-live="polite">
@@ -78,10 +78,14 @@ const guidance: Partial<Record<Signal['type'], string>> = {
  STAY_ON_CALL: 'If it is safe, end the call and verify using a number you found independently.',
 };
 
+export function factVsFearClaims(signals: Signal[]) {
+ return signals.filter(signal => guidance[signal.type] && !signal.evidence.startsWith('Your contextual answer:')).slice(0, 4);
+}
+
 export function FactVsFear({ signals }: { signals: Signal[] }) {
- const claims = signals.filter(signal => guidance[signal.type] && !signal.evidence.startsWith('Your contextual answer:')).slice(0, 4);
+ const claims = factVsFearClaims(signals);
  if (!claims.length) return null;
- return <section className="panel">
+ return <section id="fact-vs-fear" className="panel result-anchor" tabIndex={-1}>
   <h2>Fact vs Fear</h2>
   <p>These excerpts are unverified. Use the checks below to decide what you can confirm independently.</p>
   {claims.map(signal => <article className="signal-card" key={signal.type}>

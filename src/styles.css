@@ -6,3 +6,25 @@
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 .question-label.MuiFormLabel-root{font-size:1rem;line-height:1.6;color:#334155;margin-bottom:9px}.large-text .question-label.MuiFormLabel-root{font-size:1.15rem}
 @media(min-width:701px) and (max-width:950px){.header-actions .header-emergency.MuiButton-root{display:inline-flex}.header-emergency .MuiButton-startIcon{display:none}.header-inner{gap:10px}.nav-links{gap:10px}}
+
+.hero-demo-link.MuiButton-root { margin-top: 10px; padding-inline: 0; }
+.result-quick-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; }
+.result-anchor { scroll-margin-top: 20px; }
+.result-anchor:focus-visible { outline: 3px solid #0d766e; outline-offset: 3px; }
+@media (max-width: 700px) {
+  .result-quick-actions .MuiButton-root { flex: 1 1 100%; }
+}
+
+.hero-demo-link.MuiButton-root { margin-right: 18px; }
+.emergency-center { border-top: 4px solid #a61b1b; }
+.emergency-actions, .challenge-options { display: grid; gap: 10px; }
+.emergency-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.emergency-actions .MuiButton-root, .challenge-options .MuiButton-root { min-height: 48px; }
+.challenge-panel > .MuiLinearProgress-root { margin-bottom: 22px; }
+.challenge-panel .MuiAlert-root { margin: 16px 0; }
+.challenge-options .MuiButton-root { justify-content: flex-start; text-align: left; white-space: normal; }
+@media (max-width: 700px) {
+  .emergency-actions { grid-template-columns: 1fr; }
+  .rescue-navigation .MuiButton-root, .rescue-step-meta .MuiButton-root, .money-question .MuiToggleButton-root { min-height: 44px; }
+  .challenge-panel > .MuiButton-root { width: 100%; }
+}
