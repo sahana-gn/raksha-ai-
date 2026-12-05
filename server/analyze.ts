@@ -38,7 +38,18 @@ export async function performAnalysis(raw:unknown):Promise<AnalysisResult> {
   const evidence=[input.text,...Object.entries(input.context??{}).filter(([,v])=>v==='yes').map(([k])=>`Your contextual answer: ${k} = yes`)];
   if(result.manipulationSignals.some(s=>!evidence.some(e=>e.toLowerCase().includes(s.evidence.toLowerCase())))) throw new Error('Unsupported quotation');
  }
- result.manipulationSignals=result.manipulationSignals.map(s=>({...s,evidence:maskSensitive(s.evidence)}));
+ // Apply the same best-effort masking to all model text shown to the user.
+ result.summary = maskSensitive(result.summary);
+ result.scamType = maskSensitive(result.scamType);
+ result.stageExplanation = maskSensitive(result.stageExplanation);
+ result.limitations = maskSensitive(result.limitations);
+ result.verificationQuestions = result.verificationQuestions.map(maskSensitive);
+ result.manipulationSignals = result.manipulationSignals.map(signal => ({
+  ...signal,
+  title: maskSensitive(signal.title),
+  evidence: maskSensitive(signal.evidence),
+  explanation: maskSensitive(signal.explanation),
+ }));
  return combineAssessment(result,input);
  } catch (error) {
  return {...fallbackAssessment(input),warning:`Limited rule-based assessment — AI unavailable. ${providerFailure(error)}${imageNotice} Rescue Mode remains available.`};

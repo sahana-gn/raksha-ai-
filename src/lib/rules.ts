@@ -33,5 +33,11 @@ export function fallbackAssessment(input:AnalysisInput):AnalysisResult {
 export function combineAssessment(ai:Analysis,input:AnalysisInput):AnalysisResult {
  const rules=detectSignals(input); const fallback=fallbackAssessment(input);
  const conflict=['LOW','MEDIUM','UNCERTAIN'].includes(ai.riskLevel)&&['HIGH','CRITICAL'].includes(fallback.riskLevel);
- return {...ai,source:'gemini',ruleSignals:rules, riskLevel:conflict?fallback.riskLevel:ai.riskLevel, moneyAlreadyTransferred:ai.moneyAlreadyTransferred||input.context?.moneyTransferred==='yes',familySOSMessage:FAMILY_MESSAGE,...(conflict?{warning:'Independent checks found serious warning signs that conflict with the AI assessment. Pause and verify independently.'}:{})};
+ // Model output supplies evidence. Immediate actions must use vetted guidance.
+ const moneyAlreadyTransferred = ai.moneyAlreadyTransferred || input.context?.moneyTransferred === 'yes';
+ const immediateActions = moneyAlreadyTransferred ? [
+  {title:'Contact your bank and report', description:'Contact your bank immediately using its official app, website or the number on your card. Call 1930 to report financial cyber fraud.', priority:1},
+  ...fallback.immediateActions.map(action => ({...action, priority:action.priority + 1})),
+ ] : fallback.immediateActions;
+ return {...ai,source:'gemini',ruleSignals:rules,immediateActions, riskLevel:conflict?fallback.riskLevel:ai.riskLevel, moneyAlreadyTransferred,familySOSMessage:FAMILY_MESSAGE,...(conflict?{warning:'Independent checks found serious warning signs that conflict with the AI assessment. Pause and verify independently.'}:{})};
 }

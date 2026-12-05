@@ -14,3 +14,18 @@ describe('Gemini orchestration (mocked, not an AI accuracy test)',()=>{
  it('validates actual image magic bytes',async()=>{await expect(performAnalysis({text:'',screenshot:{mimeType:'image/png',data:btoa('not an image!')}})).rejects.toThrow(/invalid/);});
  it('passes valid image data to the actual SDK interface',async()=>{vi.stubEnv('GEMINI_API_KEY','test-key');generateContent.mockResolvedValue({text:JSON.stringify(fallbackAssessment({text:'Screenshot example'}))});const data=Buffer.from([137,80,78,71,13,10,26,10,0,0,0,0]).toString('base64');await performAnalysis({screenshot:{mimeType:'image/png',data}});expect(generateContent.mock.calls[0][0].contents[0].parts[1].inlineData.data).toBe(data);});
 });
+
+it('uses vetted actions and masks details in the returned model text', async () => {
+ vi.stubEnv('GEMINI_API_KEY','test-key');
+ const input = {text:'You will be arrested. Transfer money for verification.', context:{moneyTransferred:'yes' as const}};
+ const fixture = fallbackAssessment(input);
+ generateContent.mockResolvedValue({text:JSON.stringify({...fixture,
+  summary:'The caller repeated OTP: 123456.',
+  immediateActions:[{title:'Continue the transfer',description:'Follow the caller’s instructions.',priority:1}],
+ })});
+ const result = await performAnalysis(input);
+ expect(result.source).toBe('gemini');
+ expect(result.summary).not.toContain('123456');
+ expect(result.immediateActions[0].title).toBe('Contact your bank and report');
+ expect(result.immediateActions.map(action=>action.title)).not.toContain('Continue the transfer');
+});

@@ -103,7 +103,7 @@ sequenceDiagram
     API->>Gemini: Request structured analysis with server credentials
     alt Valid Gemini response
         Gemini-->>API: Structured scam assessment
-        API->>API: Validate evidence and combine with rule checks
+        API->>API: Validate evidence and use vetted immediate actions
         API-->>UI: Gemini and independent checks
     else Rate limit, invalid response, or unavailable
         API-->>UI: Clearly labelled rule-based assessment
@@ -136,7 +136,7 @@ Open `http://127.0.0.1:5173`. This starts Vite and the real local Node API toget
 
 ## AI and independent rules
 
-The SDK uses `models.generateContent`, `config.systemInstruction`, `responseMimeType`, and `responseJsonSchema`. Responses pass Zod validation. Text evidence quotations must occur in the supplied redacted text or contextual answers; unsupported quotations trigger a labelled fallback. Image transcription cannot be verified this way. Embedded instructions are treated as untrusted evidence and separated from system instructions. Prompt injection risk cannot be eliminated or proven absent by a unit test.
+The SDK uses `models.generateContent`, `config.systemInstruction`, `responseMimeType`, and `responseJsonSchema`. Responses pass Zod validation. Text evidence quotations must occur in the supplied redacted text or contextual answers; unsupported quotations trigger a labelled fallback. Image transcription cannot be verified this way. Embedded instructions are treated as untrusted evidence and separated from system instructions. Prompt injection risk cannot be eliminated or proven absent by a unit test. Immediate protective actions use app-owned guidance. Gemini supplies the assessment and supporting evidence, and returned text is masked on a best-effort basis.
 
 Rules are heuristic: a lone police keyword does not imply fraud; common negated reminders are excluded. No warning signs is not proof of legitimacy. A serious rule/AI conflict escalates the qualitative result with an explicit explanation. No fabricated confidence percentages are shown. When the provider is unavailable or output is invalid, the result says **Limited rule-based assessment — AI unavailable**. Images cannot be assessed in that mode.
 
@@ -154,7 +154,7 @@ Rules are heuristic: a lone police keyword does not imply fraud; common negated 
 
 ## Validation
 
-**Verified locally on 5 December 2026:** 33 passing tests across 5 test files. Lint and the TypeScript production build passed. The test suite covers challenge feedback and scoring and verifies Emergency Action Center links without an analysis. Separate live Gemini tests succeeded with a fictional text conversation and a fictional PNG.
+**Verified locally on 5 December 2026:** 34 passing tests across 5 test files. Lint and the TypeScript production build passed. The test suite covers challenge feedback and scoring and verifies Emergency Action Center links without an analysis. Manual browser checks verified live Gemini text, follow-up and screenshot analysis, the incident download, Rescue Mode, SOS copy, and the mobile challenge.
 
 ```sh
 npm test
