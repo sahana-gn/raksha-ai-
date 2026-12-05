@@ -42,6 +42,34 @@ flowchart LR
     J --> I
 ```
 
+## User workflow
+
+1. Open Raksha AI and paste a suspicious message or description, upload a screenshot, or use browser voice input if available.
+2. Submit the conversation and review the risk assessment, supporting excerpts, and manipulation signals. Add a subsequent message when you want to reassess the conversation.
+3. Open Rescue Mode for step-by-step guidance, or use Get help now to reach it immediately. Copy or share the SOS message with someone you trust.
+
+## AI sequence diagram
+
+```mermaid
+sequenceDiagram
+    actor User
+    participant UI as React frontend
+    participant API as Vercel Function /api/analyze
+    participant Gemini as Google Gemini API
+    User->>UI: Enter a suspicious conversation
+    UI->>API: POST redacted text and optional screenshot
+    API->>API: Validate input and check warning signs
+    API->>Gemini: Request structured analysis with server credentials
+    alt Valid Gemini response
+        Gemini-->>API: Structured scam assessment
+        API->>API: Validate evidence and combine with rule checks
+        API-->>UI: Gemini and independent checks
+    else Rate limit, invalid response, or unavailable
+        API-->>UI: Clearly labelled rule-based assessment
+    end
+    UI-->>User: Risk, evidence, and Rescue Mode
+```
+
 ## Run locally
 
 Use Node.js 22.12+ or Node.js 24 and npm.
@@ -85,6 +113,8 @@ Rules are heuristic: a lone police keyword does not imply fraud; common negated 
 
 ## Validation
 
+**Verified locally on 5 December 2026:** 31 passing tests across 4 test files. Lint and the TypeScript production build passed. Separate live Gemini tests succeeded with a fictional text conversation and a fictional PNG.
+
 ```sh
 npm test
 npm run typecheck
@@ -101,10 +131,10 @@ Before submission, check desktop/mobile layout, direct navigation to `/rescue`, 
 ## Deploy on Vercel
 
 1. Create an empty public GitHub repository for this project, then push the source and lockfile. Do not upload `.env`, `node_modules` or `.vercel`.
-2. Import the repository into Vercel. Use Vite, build `npm run build`, output `dist`, Node.js 22 or 24.
-3. Add `GEMINI_API_KEY` and `GEMINI_MODEL` as **server-side** project environment variables. Select the right environments and redeploy after changing them.
+2. Import the repository into Vercel. Select the **Vite** framework preset and set the root directory to the **repository root** (leave the default, shown as `./`). Use build command `npm run build`, output directory `dist`, and Node.js 22 or 24.
+3. Add `GEMINI_API_KEY` as a required **server-side** Production environment variable. Use a fresh key if a previous key was exposed. Optionally set `GEMINI_MODEL=gemini-3.5-flash-lite`, which is already the server default. Enable Preview and Development only if you need AI in those environments. Redeploy after changing variables. Judges use the app without supplying their own key.
 4. Deploy. The `api/analyze.ts` function is separate from SPA routing; `vercel.json` excludes `/api` from the frontend fallback and permits a 45-second function budget.
-5. Verify the public URL: run a real text analysis, screenshot analysis, refresh a frontend route, and use Rescue Mode. Confirm the frontend bundle does not contain your private key.
+5. Verify the public URL from a phone on mobile data. Submit a fictional text example and screenshot, confirm the result says **Gemini + independent checks**, refresh a frontend route, and use Rescue Mode. Confirm the frontend bundle does not contain your private key.
 6. Prepare all three submission links: public GitHub, working deployed app, and your published LinkedIn post. Submit before **2 PM IST, 5 December 2026**. Only the latest of the two allowed attempts counts.
 
 Deployment needs your account authentication and environment configuration. No live URL is claimed by this repository.
