@@ -8,45 +8,78 @@ Built for PromptWars x Quad Bengaluru, **Fraud Shield: Fighting AI-Powered Scams
 
 People under pressure need more than a suspicious-message label. Raksha AI helps elderly, non-technical and frightened users recognise coercion, pause harmful actions and involve someone they trust before losing money or personal information. It is an **intervention assistant**, not an identity-verification system.
 
-## Implemented experience
+## How Raksha AI works
 
-- English, responsive home, analysis, results, Rescue Mode and awareness pages.
-- Text descriptions and image analysis through server-side Gemini with structured output and Zod validation.
-- Optional contextual questions, evidence cards and an evidence-supported manipulation pattern map. Unobserved stages are labelled, and chronology is not inferred.
-- Scam Escalation Tracker reanalyses appended messages in memory, compares comparable qualitative assessments, and labels newly detected tactics. Clear the conversation from the results page.
-- Fact vs Fear pairs observed excerpts with independently verifiable safety steps.
-- Get help now opens immediate call, money and family guidance in Rescue Mode without submitting anything.
-- Independent rules check combinations of arrest threats, payments, secrecy, forced calls and requests for secrets. Severe contradictions with AI are shown explicitly.
-- Five-step Rescue Mode works without Gemini or network access **after the app loads**. No service worker or cold-start offline support is claimed. Calls and external sites still need connectivity.
-- Editable family SOS, copy, Web Share when supported, WhatsApp link and optional telephone link. Messages require user action; nothing is sent automatically.
-- Browser read-aloud, optional browser voice transcription with editable text and fallback, large text preference, keyboard focus and reduced-motion support.
-- Client-side downloadable redacted text summary. Not a police report or certified evidence.
-- Five labelled fictional scenarios use the genuine endpoint, never recorded AI results.
+```mermaid
+flowchart TD
+    A["1. Receive a suspicious call or message"] --> B["2. Paste the conversation, upload a screenshot, or describe what happened"]
+    B --> C["3. Submit for Gemini analysis and independent rule checks"]
+    C --> D["4. Review the risk assessment, evidence, and manipulation signals"]
+    D --> E["5. Open Rescue Mode for guided safety steps"]
+    E --> F["6. Use Family Shield to contact someone you trust"]
+    D --> G["Add a follow-up message and reassess"]
+    G --> C
+    A -. "Need help immediately?" .-> E
+```
+
+The results page explains which parts of the conversation raised concern and what you can do next. If you are still on the call, **Get help now** takes you straight to Rescue Mode without submitting anything.
+
+## Main features
+
+### 🔍 AI scam analysis
+
+Raksha AI sends text or a screenshot, plus any optional answers, to its analysis endpoint. Gemini looks for contextual evidence while independent checks look for known patterns such as arrest threats and demands for payment. If Gemini is unavailable, the results clearly label the limited rule-based assessment. This fallback can assess text and answers.
+
+### 🚩 Manipulation Timeline and Escalation Tracker
+
+The results show where available evidence supports tactics such as impersonating an official, creating urgency, isolating the user, or demanding money. The display marks unestablished stages and makes no claim about their chronology. Add a follow-up message to reassess the conversation, compare comparable qualitative risk levels, and see newly detected signals. The conversation stays in memory and can be cleared.
+
+### 🛡️ Rescue Mode
+
+Get five guided steps to stop engaging, protect money and personal data, contact someone you trust, verify the claim independently, and preserve evidence or report the incident. Rescue Mode needs no Gemini call and works offline after the app has loaded. Calls and external links still require connectivity.
+
+### 🤝 Family Shield
+
+Review and edit a prepared SOS message. Copy it, use your device’s share menu where supported, or open WhatsApp. An optional telephone link lets you call a trusted person. You choose when and how to share.
+
+### ⚖️ Fact vs Fear
+
+Compare a threatening excerpt with a practical verification step. If a caller demands a transfer, for example, pause the payment and contact your bank through its official app or independently sourced number.
+
+### 🔊 Voice assistance and accessibility
+
+Read safety guidance aloud with browser speech synthesis. On supported browsers, describe what happened using speech recognition and edit the transcript before submitting. The interface also offers larger text, visible keyboard focus, and reduced-motion support.
+
+### 📄 Incident summary
+
+Download a redacted text summary with warning signs and suggested actions. The app creates the file in your browser for personal reference.
+
+The English interface includes an awareness page and five labelled fictional examples that use the same analysis endpoint as a regular submission.
 
 ## Stack and architecture
 
-React 18, TypeScript, Vite, Material UI, Lucide, React Router, Node.js/Vercel Functions, official `@google/genai`, Zod, Vitest and React Testing Library. No database or login.
-
 ```mermaid
-flowchart LR
-    A[Text / screenshot / voice description] --> B[React: validate and mask text]
-    B --> C[POST /api/analyze]
-    C --> D[Validate payload and image signature]
-    D --> E[Gemini structured analysis]
-    D --> F[Independent warning rules]
-    E --> G[Zod and quotation validation]
-    F --> H[Hybrid evidence-based result]
-    G --> H
-    H --> I[Rescue Mode and family support]
-    E -. Failure .-> J[Explicitly labelled rule-only fallback]
-    J --> I
+flowchart TD
+    UI["Frontend · React, TypeScript, Vite, Material UI<br/>Collect input and mask supported text identifiers"]
+    API["Backend · Node.js Vercel Function<br/>POST /api/analyze · Validate payload and image signature"]
+    MODEL["Gemini API<br/>Context and structured evidence"]
+    RULES["Independent rules<br/>Known manipulation signals"]
+    RESULT["Structured risk assessment<br/>Zod validation and evidence checks"]
+    FALLBACK["Labelled limited assessment<br/>Rule findings for text and optional answers"]
+    VIEWS["Results · Rescue Mode · Family Shield"]
+    UI --> API
+    API --> MODEL
+    API --> RULES
+    MODEL --> RESULT
+    RULES --> RESULT
+    MODEL -. "Unavailable or invalid output" .-> FALLBACK
+    RULES --> FALLBACK
+    RESULT --> VIEWS
+    FALLBACK --> VIEWS
 ```
 
-## User workflow
+The browser uses the same-origin API endpoint. The server reads the Gemini key from its environment. The app requires no account or database.
 
-1. Open Raksha AI and paste a suspicious message or description, upload a screenshot, or use browser voice input if available.
-2. Submit the conversation and review the risk assessment, supporting excerpts, and manipulation signals. Add a subsequent message when you want to reassess the conversation.
-3. Open Rescue Mode for step-by-step guidance, or use Get help now to reach it immediately. Copy or share the SOS message with someone you trust.
 
 ## AI sequence diagram
 
