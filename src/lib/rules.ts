@@ -1,5 +1,5 @@
-import type { AnalysisInput, Analysis, Signal, AnalysisResult } from './schemas';
-import { FAMILY_MESSAGE, LIMITATIONS, maskSensitive } from './privacy';
+import type { AnalysisInput, Analysis, Signal, AnalysisResult } from './schemas.js';
+import { FAMILY_MESSAGE, LIMITATIONS, maskSensitive } from './privacy.js';
 const definitions: {type:Signal['type'];title:string;pattern:RegExp;key?:keyof NonNullable<AnalysisInput['context']>}[] = [
  {type:'AUTHORITY_IMPERSONATION',title:'Claim of official authority',pattern:/\b(?:i am|i'm|we are|this is|calling from|from the)\b.{0,45}\b(?:police|cbi|officer|government|law enforcement)\b/i,key:'authority'},
  {type:'ARREST_THREAT',title:'Threat of arrest',pattern:/\b(?:you (?:will|could|may) be arrested|arrest warrant|digital arrest|arrest you|face arrest)\b/i,key:'arrest'},
